@@ -91,6 +91,9 @@
   --font-body:  'Futura PT', 'Myanmar Sans', -apple-system, sans-serif;
   --font-display:'Walone', 'Futura PT', sans-serif;
   --font-label: 'Futura PT Condensed', 'Futura PT', sans-serif;
+  --text-label: 12px;
+  --text-kicker: 13px;
+  --text-ui:    16px;
 }
 :root[data-theme="light"]{
   --ink:        #FAFBFE;
@@ -113,6 +116,9 @@
   --font-body:  'Futura PT', 'Myanmar Sans', -apple-system, sans-serif;
   --font-display:'Walone', 'Futura PT', sans-serif;
   --font-label: 'Futura PT Condensed', 'Futura PT', sans-serif;
+  --text-label: 12px;
+  --text-kicker: 13px;
+  --text-ui:    16px;
 }
 
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -145,8 +151,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 
 /*════ TYPOGRAPHY SYSTEM ════*/
 .serif{font-family:var(--font-display);font-weight:400;letter-spacing:-0.02em}
-.mono{font-family:var(--font-label);font-size:11px;letter-spacing:0.12em;text-transform:uppercase;font-weight:500}
-.kicker{color:var(--text-3);font-family:var(--font-label);font-size:11px;letter-spacing:0.18em;text-transform:uppercase;font-weight:500;display:flex;align-items:center;gap:12px}
+.mono{font-family:var(--font-label);font-size:var(--text-kicker);letter-spacing:0.12em;text-transform:uppercase;font-weight:500}
+.kicker{color:var(--text-3);font-family:var(--font-label);font-size:var(--text-kicker);letter-spacing:0.18em;text-transform:uppercase;font-weight:500;display:flex;align-items:center;gap:12px}
 .kicker::before{content:'';width:24px;height:1px;background:var(--brand-1)}
 h1,h2,h3{font-weight:400;letter-spacing:-0.02em;line-height:1.05}
 
@@ -190,7 +196,7 @@ nav.scrolled{
 }
 .brand-mark .mono-tag{display:none}
 .nav-mid{display:flex;gap:36px;list-style:none}
-.nav-mid a{font-size:13px;color:var(--text-2);font-weight:500;transition:color .2s;position:relative}
+.nav-mid a{font-size:14px;color:var(--text-2);font-weight:500;transition:color .2s;position:relative}
 .nav-mid a:hover{color:var(--text)}
 .nav-mid a::after{content:'';position:absolute;left:0;right:100%;bottom:-6px;height:1px;background:var(--brand-1);transition:right .25s}
 .nav-mid a:hover::after{right:0}
@@ -256,7 +262,7 @@ nav.scrolled{
   width:6px;height:6px;border-radius:50%;
   background:#10B981;
 }
-.status-text{font-family:var(--font-label);font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:var(--text-3);font-weight:500}
+.status-text{font-family:var(--font-label);font-size:var(--text-label);letter-spacing:0.14em;text-transform:uppercase;color:var(--text-3);font-weight:500}
 @keyframes beat{0%,100%{opacity:1}50%{opacity:.4}}
 
 h1.hero-h{
@@ -338,8 +344,8 @@ h1.hero-h{
   display:flex;justify-content:space-between;align-items:flex-end;
 }
 .portrait-num{display:none}
-.portrait-meta .pm-l{font-family:var(--font-label);font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.65)}
-.portrait-meta .pm-r{font-family:var(--font-body);font-size:13px;color:#fff}
+.portrait-meta .pm-l{font-family:var(--font-label);font-size:var(--text-label);letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.65)}
+.portrait-meta .pm-r{font-family:var(--font-body);font-size:15px;color:#fff}
 
 /*════ MARQUEE STRIP ════*/
 .strip{
@@ -380,13 +386,13 @@ h1.hero-h{
 }
 .about-info-row{
   display:flex;justify-content:space-between;align-items:center;
-  padding:14px 0;
+  padding:16px 0;
   border-bottom:1px solid var(--rule);
-  font-size:14px;
+  font-size:var(--text-ui);
 }
 .about-info-row:last-child{border-bottom:none}
-.about-info-row .l{color:var(--text-3);font-family:var(--font-label);font-size:10px;letter-spacing:0.15em;text-transform:uppercase}
-.about-info-row .r{color:var(--text);font-weight:500}
+.about-info-row .l{color:var(--text-3);font-family:var(--font-label);font-size:var(--text-label);letter-spacing:0.15em;text-transform:uppercase}
+.about-info-row .r{color:var(--text);font-weight:500;font-size:var(--text-ui)}
 .about-prose{font-size:19px;line-height:1.7;color:var(--text-2);font-weight:300}
 .about-prose p{margin-bottom:24px}
 .about-prose strong{color:var(--text);font-weight:500}
@@ -399,10 +405,10 @@ h1.hero-h{
 }
 .identity{display:flex;flex-wrap:wrap;gap:8px;margin-top:32px}
 .identity span{
-  font-family:var(--font-label);font-size:10px;
+  font-family:var(--font-label);font-size:var(--text-label);
   letter-spacing:0.15em;text-transform:uppercase;
   color:var(--text-2);
-  padding:6px 12px;border:1px solid var(--rule-2);border-radius:2px;
+  padding:8px 14px;border:1px solid var(--rule-2);border-radius:2px;
   transition:all .2s;
 }
 .identity span:hover{border-color:var(--brand-1);color:var(--brand-1)}
@@ -442,7 +448,7 @@ h1.hero-h{
 }
 .philo-corner{
   position:absolute;top:20px;right:24px;
-  font-family:var(--font-label);font-size:9px;
+  font-family:var(--font-label);font-size:var(--text-label);
   letter-spacing:0.2em;text-transform:uppercase;
   color:rgba(255,255,255,0.7);
 }
@@ -456,7 +462,7 @@ h1.hero-h{
 .philo-text p{color:var(--text-2);font-size:16px;line-height:1.75;margin-bottom:32px;font-weight:300}
 .philo-link{
   display:inline-flex;align-items:center;gap:10px;
-  font-family:var(--font-label);font-size:11px;
+  font-family:var(--font-label);font-size:var(--text-kicker);
   letter-spacing:0.2em;text-transform:uppercase;font-weight:500;
   color:var(--brand-1);
   padding-bottom:6px;border-bottom:1px solid var(--brand-1);
@@ -481,14 +487,14 @@ h1.hero-h{
 .feat-cell:hover{background:var(--surface)}
 .feat-cell .feat-num{
   font-family:var(--font-label);
-  font-size:10px;letter-spacing:0.2em;
+  font-size:var(--text-label);letter-spacing:0.2em;
   color:var(--text-3);margin-bottom:24px;display:block;
 }
 .feat-cell h4{
   font-family:var(--font-display);font-size:24px;font-weight:400;
   margin-bottom:12px;letter-spacing:-0.015em;line-height:1.2;
 }
-.feat-cell p{font-size:14px;line-height:1.7;color:var(--text-2);font-weight:300}
+.feat-cell p{font-size:15px;line-height:1.7;color:var(--text-2);font-weight:300}
 .feat-cell .feat-icon{
   width:32px;height:32px;
   margin-bottom:32px;
@@ -505,7 +511,7 @@ h1.hero-h{
 .vm-vision{background:var(--grad);color:#fff}
 .vm-mission{background:var(--surface);border:1px solid var(--rule)}
 .vm-card .vm-label{
-  font-family:var(--font-label);font-size:10px;
+  font-family:var(--font-label);font-size:var(--text-label);
   letter-spacing:0.2em;text-transform:uppercase;font-weight:600;
   margin-bottom:32px;display:block;
 }
@@ -539,9 +545,9 @@ h1.hero-h{
   font-size:clamp(22px,4vw,28px);letter-spacing:-0.02em;
   margin-bottom:6px;
 }
-.t-row .t-content p{font-size:14px;color:var(--text-2);font-weight:300}
+.t-row .t-content p{font-size:15px;color:var(--text-2);font-weight:300}
 .t-row .t-status{
-  font-family:var(--font-label);font-size:10px;
+  font-family:var(--font-label);font-size:var(--text-label);
   letter-spacing:0.15em;text-transform:uppercase;font-weight:500;
   padding:6px 14px;border-radius:2px;
   display:inline-flex;align-items:center;gap:8px;
@@ -568,8 +574,8 @@ h1.hero-h{
 }
 .contact-row:hover{padding-left:8px}
 .contact-row:hover .c-val{color:var(--brand-1)}
-.contact-row .c-l{font-family:var(--font-label);font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:var(--text-3)}
-.contact-row .c-val{font-family:var(--font-display);font-size:18px;font-weight:400;color:var(--text);display:flex;align-items:center;gap:12px;transition:color .25s}
+.contact-row .c-l{font-family:var(--font-label);font-size:var(--text-label);letter-spacing:0.18em;text-transform:uppercase;color:var(--text-3)}
+.contact-row .c-val{font-family:var(--font-display);font-size:20px;font-weight:400;color:var(--text);display:flex;align-items:center;gap:12px;transition:color .25s}
 .contact-row .c-val svg{width:14px;height:14px;color:var(--text-3);transition:transform .25s}
 .contact-row:hover .c-val svg{transform:translate(3px,-3px);color:var(--brand-1)}
 
@@ -585,7 +591,7 @@ h1.hero-h{
   background:var(--grad);
 }
 .fld{margin-bottom:20px}
-.fld label{display:block;font-family:var(--font-label);font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:var(--text-3);margin-bottom:10px;font-weight:500}
+.fld label{display:block;font-family:var(--font-label);font-size:var(--text-label);letter-spacing:0.18em;text-transform:uppercase;color:var(--text-3);margin-bottom:10px;font-weight:500}
 .fld input,.fld textarea{
   width:100%;background:transparent;
   border:none;border-bottom:1px solid var(--rule-2);
@@ -601,7 +607,7 @@ h1.hero-h{
   padding:16px;border-radius:2px;
   background:var(--grad);color:#fff;
   font-family:var(--font-label);
-  font-size:11px;letter-spacing:0.2em;text-transform:uppercase;font-weight:600;
+  font-size:var(--text-kicker);letter-spacing:0.2em;text-transform:uppercase;font-weight:600;
   display:flex;align-items:center;justify-content:center;gap:12px;
   transition:all .3s;
 }
@@ -617,14 +623,14 @@ footer{
 .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:60px;margin-bottom:60px}
 .footer-brand .brand-mark{font-size:22px}
 .footer-brand p{margin-top:20px;font-size:14px;color:var(--text-2);line-height:1.7;max-width:320px;font-weight:300}
-.footer-col-title{font-family:var(--font-label);font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--text-3);margin-bottom:20px;font-weight:500}
+.footer-col-title{font-family:var(--font-label);font-size:var(--text-label);letter-spacing:0.2em;text-transform:uppercase;color:var(--text-3);margin-bottom:20px;font-weight:500}
 .footer-links{list-style:none;display:flex;flex-direction:column;gap:12px}
-.footer-links a{font-size:14px;color:var(--text-2);transition:color .2s;font-weight:400}
+.footer-links a{font-size:15px;color:var(--text-2);transition:color .2s;font-weight:400}
 .footer-links a:hover{color:var(--brand-1)}
 .footer-bottom{
   display:flex;justify-content:space-between;align-items:center;
   padding-top:28px;border-top:1px solid var(--rule);
-  font-family:var(--font-label);font-size:11px;
+  font-family:var(--font-label);font-size:var(--text-kicker);
   color:var(--text-3);letter-spacing:0.1em;
 }
 .footer-bottom .b-em{color:var(--brand-1)}
@@ -667,7 +673,7 @@ footer{
   .brand-mark .mono-tag{display:none}
   .icon-btn,.menu-btn{width:44px;height:44px}
   .contact-row{flex-direction:column;align-items:flex-start;gap:8px}
-  .contact-row .c-val{font-size:16px;word-break:break-word}
+  .contact-row .c-val{font-size:18px;word-break:break-word}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -725,7 +731,7 @@ footer{
       <div>
         <div class="hero-meta">
           <div class="status-dot"></div>
-          <span class="status-text">Founder · Yangon, Myanmar</span>
+          <span class="status-text">Founder · Mandalay, Myanmar</span>
         </div>
         <h1 class="hero-h">
           <span class="hero-name">
@@ -761,7 +767,7 @@ footer{
           <div class="portrait-num">01 / 01</div>
           <div class="portrait-meta">
             <div class="pm-l">Founder Portrait</div>
-            <div class="pm-r">Yangon · 2026</div>
+            <div class="pm-r">Mandalay · 2026</div>
           </div>
         </div>
       </div>
@@ -800,7 +806,7 @@ footer{
           <div class="about-info-row"><span class="l">Name</span><span class="r">Pyi Hein San</span></div>
           <div class="about-info-row"><span class="l">Role</span><span class="r">Founder &amp; CEO</span></div>
           <div class="about-info-row"><span class="l">Company</span><span class="r">PhiLo</span></div>
-          <div class="about-info-row"><span class="l">Based in</span><span class="r">Yangon, Myanmar</span></div>
+          <div class="about-info-row"><span class="l">Based in</span><span class="r">Mandalay, Myanmar</span></div>
           <div class="about-info-row"><span class="l">Building</span><span class="r">PhiLo POS</span></div>
           <div class="about-info-row"><span class="l">Status</span><span class="r" style="color:#10B981">Available</span></div>
         </div>
@@ -1041,7 +1047,7 @@ footer{
         <ul class="footer-links">
           <li>Walone · Futura PT</li>
           <li>Hand-built · 2026</li>
-          <li>Yangon, Myanmar</li>
+          <li>Mandalay, Myanmar</li>
         </ul>
       </div>
     </div>
