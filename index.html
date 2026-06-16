@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pyi Hein San — Founder & CEO, PhiLo</title>
+<meta name="description" content="Pyi Hein San. Founder & CEO of PhiLo. Building business technology that helps Myanmar's businesses work smarter, grow faster, and manage better.">
+<meta name="theme-color" content="#050912" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#FAFBFE" media="(prefers-color-scheme: light)">
+<meta property="og:title" content="Pyi Hein San — Founder & CEO, PhiLo">
+<meta property="og:description" content="Building business technology that helps Myanmar's businesses work smarter, grow faster, and manage better.">
+<meta property="og:image" content="assets/portrait.jpg">
+<meta property="og:type" content="website">
+<style>
+/*════ PHILO BRAND FONTS ════*/
+@font-face{
+  font-family:'Futura PT';
+  src:url('assets/fonts/FuturaPTLight.otf') format('opentype');
+  font-weight:300;font-style:normal;font-display:swap;
+}
+@font-face{
+  font-family:'Futura PT';
+  src:url('assets/fonts/FuturaPTBook.otf') format('opentype');
+  font-weight:400;font-style:normal;font-display:swap;
+}
+@font-face{
+  font-family:'Futura PT';
+  src:url('assets/fonts/FuturaPTMedium.otf') format('opentype');
+  font-weight:500;font-style:normal;font-display:swap;
+}
+@font-face{
+  font-family:'Futura PT';
+  src:url('assets/fonts/FuturaPTDemi.otf') format('opentype');
+  font-weight:600;font-style:normal;font-display:swap;
+}
+@font-face{
+  font-family:'Futura PT';
+  src:url('assets/fonts/FuturaPTBold.otf') format('opentype');
+  font-weight:700;font-style:normal;font-display:swap;
+}
+@font-face{
+  font-family:'Futura PT Condensed';
+  src:url('assets/fonts/FuturaPTCondMedium.otf') format('opentype');
+  font-weight:500;font-style:normal;font-display:swap;
+}
+@font-face{
+  font-family:'Walone';
+  src:url('assets/fonts/Walone-Thin.ttf') format('truetype');
+  font-weight:300;font-style:normal;font-display:swap;
+}
+@font-face{
+  font-family:'Walone';
+  src:url('assets/fonts/Walone-Regular.ttf') format('truetype');
+  font-weight:400;font-style:normal;font-display:swap;
+}
+@font-face{
+  font-family:'Walone';
+  src:url('assets/fonts/Walone-Bold.ttf') format('truetype');
+  font-weight:700;font-style:normal;font-display:swap;
+}
+@font-face{
+  font-family:'Myanmar Sans';
+  src:url('assets/fonts/MyanmarSans-Bold.ttf') format('truetype');
+  font-weight:700;font-style:normal;font-display:swap;
+  unicode-range:U+1000-109F,U+AA60-AA7F,U+A9E0-A9FF;
+}
+
+/*════════════════════════════════════════════════════════════════
+  PHILO BRAND — Pyi Hein San personal site
+  Brand: #00A6F2 (Sky) → #0528FE (Deep Blue) gradient
+  Ink:   #0A0E1A  • Paper: #FFFFFF
+════════════════════════════════════════════════════════════════*/
+:root[data-theme="dark"]{
+  --ink:        #050912;
+  --ink-2:      #0A0F1F;
+  --ink-3:      #131A2F;
+  --rule:       rgba(255,255,255,0.08);
+  --rule-2:     rgba(255,255,255,0.16);
+  --text:       #F5F7FB;
+  --text-2:     #9BA3B8;
+  --text-3:     #5C6478;
+  --brand-1:    #00A6F2;
+  --brand-2:    #0528FE;
+  --brand-mid:  #1C50C8;
+  --brand-soft: rgba(0,166,242,0.08);
+  --brand-glow: rgba(5,40,254,0.25);
+  --grad:       linear-gradient(135deg, #00A6F2 0%, #1C50C8 50%, #0528FE 100%);
+  --surface:    #0A0F1F;
+  --surface-2:  #0F1730;
+  --shadow:     0 30px 80px rgba(0,0,0,0.6);
+  --font-body:  'Futura PT', 'Myanmar Sans', -apple-system, sans-serif;
+  --font-display:'Walone', 'Futura PT', sans-serif;
+  --font-label: 'Futura PT Condensed', 'Futura PT', sans-serif;
+}
+:root[data-theme="light"]{
+  --ink:        #FAFBFE;
+  --ink-2:      #FFFFFF;
+  --ink-3:      #F2F4FA;
+  --rule:       rgba(10,14,26,0.08);
+  --rule-2:     rgba(10,14,26,0.16);
+  --text:       #0A0E1A;
+  --text-2:     #4B5468;
+  --text-3:     #8A93A8;
+  --brand-1:    #0078C8;
+  --brand-2:    #0528FE;
+  --brand-mid:  #1C50C8;
+  --brand-soft: rgba(0,120,200,0.06);
+  --brand-glow: rgba(5,40,254,0.15);
+  --grad:       linear-gradient(135deg, #00A6F2 0%, #1C50C8 50%, #0528FE 100%);
+  --surface:    #FFFFFF;
+  --surface-2:  #F5F7FB;
+  --shadow:     0 30px 80px rgba(10,14,26,0.08);
+  --font-body:  'Futura PT', 'Myanmar Sans', -apple-system, sans-serif;
+  --font-display:'Walone', 'Futura PT', sans-serif;
+  --font-label: 'Futura PT Condensed', 'Futura PT', sans-serif;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+body{
+  font-family:var(--font-body);
+  background:var(--ink);
+  color:var(--text);
+  line-height:1.6;
+  overflow-x:hidden;
+  font-weight:400;
+  transition:background .4s ease, color .4s ease;
+  padding-bottom:env(safe-area-inset-bottom);
+}
+a{color:inherit;text-decoration:none}
+img,svg{display:block;max-width:100%}
+button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
+::selection{background:var(--brand-2);color:#fff}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
+  outline:2px solid var(--brand-1);
+  outline-offset:3px;
+}
+.skip-link{
+  position:absolute;top:-100%;left:16px;z-index:200;
+  padding:12px 20px;background:var(--brand-1);color:#fff;
+  font-size:14px;font-weight:600;border-radius:4px;
+  transition:top .2s;
+}
+.skip-link:focus{top:16px}
+
+/*════ TYPOGRAPHY SYSTEM ════*/
+.serif{font-family:var(--font-display);font-weight:400;letter-spacing:-0.02em}
+.mono{font-family:var(--font-label);font-size:11px;letter-spacing:0.12em;text-transform:uppercase;font-weight:500}
+.kicker{color:var(--text-3);font-family:var(--font-label);font-size:11px;letter-spacing:0.18em;text-transform:uppercase;font-weight:500;display:flex;align-items:center;gap:12px}
+.kicker::before{content:'';width:24px;height:1px;background:var(--brand-1)}
+h1,h2,h3{font-weight:400;letter-spacing:-0.02em;line-height:1.05}
+
+/*════ LAYOUT ════*/
+.shell{max-width:1240px;margin:0 auto;padding:0 48px}
+section{padding:140px 0;border-top:1px solid var(--rule);scroll-margin-top:88px}
+.section-head{display:grid;grid-template-columns:minmax(180px,1fr) minmax(0,3fr);gap:60px;margin-bottom:80px;align-items:start}
+.section-head .head-label{padding-top:8px}
+.section-head h2{
+  font-family:var(--font-display);
+  font-size:clamp(40px,5vw,68px);
+  font-weight:300;
+  line-height:1;
+  letter-spacing:-0.03em;
+}
+.section-head h2 em{font-style:italic;font-weight:300;color:var(--brand-1)}
+
+/*════ NAV ════*/
+.site-header{position:fixed;top:0;left:0;right:0;z-index:100}
+nav{
+  height:72px;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 max(48px, env(safe-area-inset-right)) 0 max(48px, env(safe-area-inset-left));
+  transition:all .35s cubic-bezier(.4,0,.2,1);
+}
+nav.scrolled,
+.site-header.scrolled .mobile-menu.open{
+  background:color-mix(in srgb, var(--ink) 88%, transparent);
+}
+nav.scrolled{
+  height:60px;
+  background:color-mix(in srgb, var(--ink) 88%, transparent);
+  backdrop-filter:blur(24px) saturate(160%);
+  -webkit-backdrop-filter:blur(24px) saturate(160%);
+  border-bottom:1px solid var(--rule);
+}
+.brand-mark{
+  display:flex;align-items:center;gap:14px;
+  font-family:var(--font-display);font-size:18px;font-weight:500;
+  letter-spacing:-0.01em;
+}
+.brand-mark .mono-tag{display:none}
+.nav-mid{display:flex;gap:36px;list-style:none}
+.nav-mid a{font-size:13px;color:var(--text-2);font-weight:500;transition:color .2s;position:relative}
+.nav-mid a:hover{color:var(--text)}
+.nav-mid a::after{content:'';position:absolute;left:0;right:100%;bottom:-6px;height:1px;background:var(--brand-1);transition:right .25s}
+.nav-mid a:hover::after{right:0}
+.nav-end{display:flex;align-items:center;gap:14px}
+.icon-btn{
+  width:36px;height:36px;border-radius:999px;
+  display:flex;align-items:center;justify-content:center;
+  border:1px solid var(--rule-2);color:var(--text-2);
+  transition:all .25s;
+}
+.icon-btn:hover{border-color:var(--brand-1);color:var(--brand-1)}
+.icon-btn svg{width:16px;height:16px}
+.cta-pill{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:10px 18px;border-radius:999px;
+  background:var(--text);color:var(--ink);
+  font-size:13px;font-weight:600;
+  transition:all .25s;
+}
+.cta-pill:hover{background:var(--brand-1);color:#fff;transform:translateY(-1px)}
+.cta-pill svg{width:13px;height:13px;transition:transform .25s}
+.cta-pill:hover svg{transform:translate(2px,-2px)}
+.menu-btn{display:none}
+.mobile-menu{
+  background:color-mix(in srgb, var(--ink) 96%, transparent);
+  backdrop-filter:blur(24px) saturate(160%);
+  -webkit-backdrop-filter:blur(24px) saturate(160%);
+  border-bottom:1px solid var(--rule);
+  padding:16px max(32px, env(safe-area-inset-right)) 24px max(32px, env(safe-area-inset-left));
+}
+.mobile-menu[hidden]{display:none}
+.mobile-menu.open{display:block}
+.mobile-menu ul{list-style:none;display:flex;flex-direction:column;gap:4px}
+.mobile-menu a{
+  display:block;padding:14px 0;
+  font-size:15px;font-weight:500;color:var(--text-2);
+  border-bottom:1px solid var(--rule);
+  transition:color .2s;
+}
+.mobile-menu a:hover,.mobile-menu a:focus-visible{color:var(--brand-1)}
+.mobile-menu a:last-child{border-bottom:none}
+
+/*════ HERO ════*/
+#hero{
+  border-top:none;
+  padding:140px 0 100px;
+  position:relative;overflow:hidden;
+  min-height:100svh;
+  display:flex;align-items:center;
+}
+.hero-grid{
+  display:grid;
+  grid-template-columns:1fr 320px;
+  gap:72px;
+  align-items:center;
+  width:100%;
+}
+.hero-meta{
+  display:flex;align-items:center;gap:10px;
+  margin-bottom:40px;
+}
+.status-dot{
+  width:6px;height:6px;border-radius:50%;
+  background:#10B981;
+}
+.status-text{font-family:var(--font-label);font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:var(--text-3);font-weight:500}
+@keyframes beat{0%,100%{opacity:1}50%{opacity:.4}}
+
+h1.hero-h{
+  font-family:var(--font-body);
+  font-weight:400;
+  font-size:clamp(44px,7.5vw,88px);
+  line-height:1;
+  letter-spacing:-0.04em;
+  margin-bottom:0;
+}
+.hero-name .hero-line{display:block;color:var(--text)}
+.hero-tag{display:block;margin-top:0.35em}
+.hero-tag-line{
+  display:block;
+  font-family:var(--font-body);
+  font-style:italic;
+  font-weight:300;
+  font-size:0.92em;
+  letter-spacing:-0.03em;
+  line-height:1.08;
+}
+.hero-tag-line.muted{color:var(--text-2)}
+.hero-tag-line.accent{
+  background:var(--grad);
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+.hero-bottom{
+  display:flex;justify-content:space-between;align-items:flex-end;
+  gap:32px;flex-wrap:wrap;
+  margin-top:48px;
+}
+.hero-role-block{max-width:440px}
+.hero-role{font-family:var(--font-body);font-size:17px;font-weight:400;line-height:1.65;color:var(--text-2)}
+.hero-role strong{color:var(--text);font-weight:500}
+.hero-role .light{color:var(--text-3)}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap}
+.btn-solid{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:14px 24px;border-radius:999px;
+  background:var(--grad);color:#fff;
+  font-size:14px;font-weight:600;
+  transition:all .3s;
+  border:1px solid transparent;
+}
+.btn-solid:hover{transform:translateY(-2px);box-shadow:0 16px 40px var(--brand-glow)}
+.btn-solid svg{width:14px;height:14px}
+.btn-line{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:14px 24px;border-radius:999px;
+  border:1px solid var(--rule-2);color:var(--text);
+  font-size:14px;font-weight:500;
+  transition:all .3s;
+}
+.btn-line:hover{border-color:var(--brand-1);color:var(--brand-1)}
+.btn-line svg{width:14px;height:14px}
+
+/*════ PORTRAIT ════*/
+.portrait-wrap{position:relative}
+.portrait{
+  width:100%;aspect-ratio:4/5;
+  border-radius:6px;
+  overflow:hidden;position:relative;
+  background:var(--surface);
+}
+.portrait img{
+  width:100%;height:100%;
+  object-fit:cover;
+  object-position:50% 30%;
+  filter:contrast(1.05) saturate(.92);
+  transition:transform .8s ease;
+}
+.portrait:hover img{transform:scale(1.03)}
+.portrait-meta{
+  position:absolute;bottom:0;left:0;right:0;
+  background:linear-gradient(to top, rgba(5,9,18,0.7), transparent);
+  padding:16px 18px;
+  display:flex;justify-content:space-between;align-items:flex-end;
+}
+.portrait-num{display:none}
+.portrait-meta .pm-l{font-family:var(--font-label);font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.65)}
+.portrait-meta .pm-r{font-family:var(--font-body);font-size:13px;color:#fff}
+
+/*════ MARQUEE STRIP ════*/
+.strip{
+  border-top:1px solid var(--rule);
+  border-bottom:1px solid var(--rule);
+  padding:24px 0;
+  overflow:hidden;
+  position:relative;
+  background:var(--ink);
+}
+.strip-track{
+  display:flex;gap:64px;
+  animation:slide 28s linear infinite;
+  white-space:nowrap;
+  width:max-content;
+}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.strip-item{
+  display:flex;align-items:center;gap:16px;
+  font-family:var(--font-display);font-style:italic;
+  font-size:clamp(18px,4vw,28px);font-weight:300;color:var(--text-2);
+  letter-spacing:-0.01em;
+}
+.strip-item .star{color:var(--brand-1);font-size:14px;font-style:normal}
+
+/*════ ABOUT ════*/
+.about-body{display:grid;grid-template-columns:1fr 1.4fr;gap:80px;align-items:start}
+.about-card{
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-radius:4px;
+  padding:32px;
+  position:relative;
+}
+.about-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:var(--grad);
+}
+.about-info-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:14px 0;
+  border-bottom:1px solid var(--rule);
+  font-size:14px;
+}
+.about-info-row:last-child{border-bottom:none}
+.about-info-row .l{color:var(--text-3);font-family:var(--font-label);font-size:10px;letter-spacing:0.15em;text-transform:uppercase}
+.about-info-row .r{color:var(--text);font-weight:500}
+.about-prose{font-size:19px;line-height:1.7;color:var(--text-2);font-weight:300}
+.about-prose p{margin-bottom:24px}
+.about-prose strong{color:var(--text);font-weight:500}
+.about-prose .pull{
+  font-family:var(--font-display);
+  font-size:clamp(20px,4vw,26px);font-weight:300;font-style:italic;
+  line-height:1.4;color:var(--text);
+  border-left:2px solid var(--brand-1);
+  padding-left:24px;margin:32px 0;
+}
+.identity{display:flex;flex-wrap:wrap;gap:8px;margin-top:32px}
+.identity span{
+  font-family:var(--font-label);font-size:10px;
+  letter-spacing:0.15em;text-transform:uppercase;
+  color:var(--text-2);
+  padding:6px 12px;border:1px solid var(--rule-2);border-radius:2px;
+  transition:all .2s;
+}
+.identity span:hover{border-color:var(--brand-1);color:var(--brand-1)}
+
+/*════ PHILO TECH SECTION ════*/
+.philo-feature{
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-radius:4px;
+  padding:60px;
+  position:relative;
+  overflow:hidden;
+}
+.philo-feature::before{
+  content:'';position:absolute;
+  top:0;right:0;width:55%;height:100%;
+  background-image:radial-gradient(circle at 30% 50%, rgba(0,166,242,0.12), transparent 60%);
+  pointer-events:none;
+}
+.philo-feature-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:80px;position:relative;align-items:center}
+.philo-mark-display{
+  width:100%;
+  border-radius:4px;
+  aspect-ratio:1/1;
+  position:relative;overflow:hidden;
+}
+.philo-mark-display img{
+  width:100%;height:100%;
+  object-fit:cover;
+  display:block;
+}
+.philo-tagline{
+  font-family:var(--font-display);font-style:italic;
+  font-size:13px;color:rgba(255,255,255,0.85);
+  position:absolute;bottom:20px;left:24px;
+  letter-spacing:0.04em;
+}
+.philo-corner{
+  position:absolute;top:20px;right:24px;
+  font-family:var(--font-label);font-size:9px;
+  letter-spacing:0.2em;text-transform:uppercase;
+  color:rgba(255,255,255,0.7);
+}
+
+.philo-text h3{
+  font-family:var(--font-display);font-weight:300;
+  font-size:clamp(28px,5vw,42px);line-height:1.05;
+  margin-bottom:24px;letter-spacing:-0.025em;
+}
+.philo-text h3 em{color:var(--brand-1);font-style:italic;font-weight:300}
+.philo-text p{color:var(--text-2);font-size:16px;line-height:1.75;margin-bottom:32px;font-weight:300}
+.philo-link{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:var(--font-label);font-size:11px;
+  letter-spacing:0.2em;text-transform:uppercase;font-weight:500;
+  color:var(--brand-1);
+  padding-bottom:6px;border-bottom:1px solid var(--brand-1);
+  transition:all .25s;
+}
+.philo-link:hover{gap:14px}
+.philo-link svg{width:11px;height:11px}
+
+/*════ FEATURES — minimalist editorial ════*/
+.feat-grid{
+  display:grid;grid-template-columns:repeat(2,1fr);
+  border-top:1px solid var(--rule);
+  border-left:1px solid var(--rule);
+}
+.feat-cell{
+  padding:48px 40px;
+  border-right:1px solid var(--rule);
+  border-bottom:1px solid var(--rule);
+  position:relative;
+  transition:background .3s;
+}
+.feat-cell:hover{background:var(--surface)}
+.feat-cell .feat-num{
+  font-family:var(--font-label);
+  font-size:10px;letter-spacing:0.2em;
+  color:var(--text-3);margin-bottom:24px;display:block;
+}
+.feat-cell h4{
+  font-family:var(--font-display);font-size:24px;font-weight:400;
+  margin-bottom:12px;letter-spacing:-0.015em;line-height:1.2;
+}
+.feat-cell p{font-size:14px;line-height:1.7;color:var(--text-2);font-weight:300}
+.feat-cell .feat-icon{
+  width:32px;height:32px;
+  margin-bottom:32px;
+  color:var(--brand-1);
+}
+.feat-cell .feat-icon svg{width:100%;height:100%;stroke-width:1.4}
+
+/*════ VISION/MISSION ════*/
+.vm-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.vm-card{
+  padding:48px;border-radius:4px;
+  position:relative;overflow:hidden;
+}
+.vm-vision{background:var(--grad);color:#fff}
+.vm-mission{background:var(--surface);border:1px solid var(--rule)}
+.vm-card .vm-label{
+  font-family:var(--font-label);font-size:10px;
+  letter-spacing:0.2em;text-transform:uppercase;font-weight:600;
+  margin-bottom:32px;display:block;
+}
+.vm-vision .vm-label{color:rgba(255,255,255,0.7)}
+.vm-mission .vm-label{color:var(--brand-1)}
+.vm-card .vm-text{
+  font-family:var(--font-display);font-weight:300;
+  font-size:clamp(22px,4vw,28px);line-height:1.35;letter-spacing:-0.02em;
+}
+.vm-vision .vm-text{color:#fff}
+.vm-vision .vm-text em{color:rgba(255,255,255,0.85);font-style:italic}
+.vm-mission .vm-text em{color:var(--brand-1);font-style:italic}
+
+/*════ ROADMAP — editorial timeline ════*/
+.timeline-rows{display:flex;flex-direction:column}
+.t-row{
+  display:grid;grid-template-columns:140px 1fr auto;
+  gap:40px;align-items:center;
+  padding:36px 0;
+  border-bottom:1px solid var(--rule);
+  transition:padding .3s;
+}
+.t-row:hover{padding-left:8px}
+.t-row .t-year{
+  font-family:var(--font-label);
+  font-size:13px;font-weight:600;letter-spacing:0.1em;
+  color:var(--brand-1);
+}
+.t-row .t-content h4{
+  font-family:var(--font-display);font-weight:300;
+  font-size:clamp(22px,4vw,28px);letter-spacing:-0.02em;
+  margin-bottom:6px;
+}
+.t-row .t-content p{font-size:14px;color:var(--text-2);font-weight:300}
+.t-row .t-status{
+  font-family:var(--font-label);font-size:10px;
+  letter-spacing:0.15em;text-transform:uppercase;font-weight:500;
+  padding:6px 14px;border-radius:2px;
+  display:inline-flex;align-items:center;gap:8px;
+}
+.t-status.live{background:rgba(16,185,129,0.1);color:#10B981;border:1px solid rgba(16,185,129,0.3)}
+.t-status.live::before{content:'';width:6px;height:6px;border-radius:50%;background:#10B981;animation:beat 2s infinite}
+.t-status.now{background:var(--brand-soft);color:var(--brand-1);border:1px solid var(--brand-1)}
+.t-status.next{background:transparent;color:var(--text-3);border:1px solid var(--rule-2)}
+
+/*════ CONTACT ════*/
+.contact-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:80px;align-items:start}
+.contact-left h2{
+  font-family:var(--font-display);font-weight:300;
+  font-size:clamp(40px,5vw,72px);
+  line-height:1;letter-spacing:-0.03em;margin-bottom:32px;
+}
+.contact-left h2 em{font-style:italic;color:var(--brand-1)}
+.contact-left p{font-size:17px;line-height:1.7;color:var(--text-2);margin-bottom:40px;font-weight:300;max-width:480px}
+.contact-list{display:flex;flex-direction:column;border-top:1px solid var(--rule)}
+.contact-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:22px 0;border-bottom:1px solid var(--rule);
+  transition:all .25s;text-decoration:none;
+}
+.contact-row:hover{padding-left:8px}
+.contact-row:hover .c-val{color:var(--brand-1)}
+.contact-row .c-l{font-family:var(--font-label);font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:var(--text-3)}
+.contact-row .c-val{font-family:var(--font-display);font-size:18px;font-weight:400;color:var(--text);display:flex;align-items:center;gap:12px;transition:color .25s}
+.contact-row .c-val svg{width:14px;height:14px;color:var(--text-3);transition:transform .25s}
+.contact-row:hover .c-val svg{transform:translate(3px,-3px);color:var(--brand-1)}
+
+.contact-card{
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-radius:4px;
+  padding:40px;
+  position:relative;
+}
+.contact-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:var(--grad);
+}
+.fld{margin-bottom:20px}
+.fld label{display:block;font-family:var(--font-label);font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:var(--text-3);margin-bottom:10px;font-weight:500}
+.fld input,.fld textarea{
+  width:100%;background:transparent;
+  border:none;border-bottom:1px solid var(--rule-2);
+  padding:10px 0;color:var(--text);font-size:15px;
+  font-family:var(--font-body);outline:none;
+  transition:border-color .25s;
+}
+.fld input::placeholder,.fld textarea::placeholder{color:var(--text-3)}
+.fld input:focus,.fld textarea:focus{border-color:var(--brand-1)}
+.fld textarea{resize:none;height:90px;margin-top:4px}
+.send-btn{
+  width:100%;margin-top:8px;
+  padding:16px;border-radius:2px;
+  background:var(--grad);color:#fff;
+  font-family:var(--font-label);
+  font-size:11px;letter-spacing:0.2em;text-transform:uppercase;font-weight:600;
+  display:flex;align-items:center;justify-content:center;gap:12px;
+  transition:all .3s;
+}
+.send-btn:hover{transform:translateY(-2px);box-shadow:0 16px 40px var(--brand-glow)}
+.send-btn svg{width:12px;height:12px}
+
+/*════ FOOTER ════*/
+footer{
+  border-top:1px solid var(--rule);
+  padding:80px 0 40px;
+  background:var(--ink-2);
+}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:60px;margin-bottom:60px}
+.footer-brand .brand-mark{font-size:22px}
+.footer-brand p{margin-top:20px;font-size:14px;color:var(--text-2);line-height:1.7;max-width:320px;font-weight:300}
+.footer-col-title{font-family:var(--font-label);font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--text-3);margin-bottom:20px;font-weight:500}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:12px}
+.footer-links a{font-size:14px;color:var(--text-2);transition:color .2s;font-weight:400}
+.footer-links a:hover{color:var(--brand-1)}
+.footer-bottom{
+  display:flex;justify-content:space-between;align-items:center;
+  padding-top:28px;border-top:1px solid var(--rule);
+  font-family:var(--font-label);font-size:11px;
+  color:var(--text-3);letter-spacing:0.1em;
+}
+.footer-bottom .b-em{color:var(--brand-1)}
+
+/*════ SCROLL REVEAL ════*/
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:translateY(0)}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}.d5{transition-delay:.40s}
+
+/*════ RESPONSIVE ════*/
+@media(max-width:1024px){
+  .shell{padding:0 max(32px, env(safe-area-inset-right)) 0 max(32px, env(safe-area-inset-left))}
+  nav{padding:0 max(32px, env(safe-area-inset-right)) 0 max(32px, env(safe-area-inset-left))}
+  section{padding:100px 0;scroll-margin-top:76px}
+  .hero-grid{grid-template-columns:1fr;gap:48px}
+  .portrait-wrap{max-width:280px;margin:0 auto}
+  .section-head{grid-template-columns:1fr;gap:24px;margin-bottom:48px}
+  .about-body,.philo-feature-grid,.vm-grid,.contact-grid{grid-template-columns:1fr;gap:40px}
+  .philo-feature{padding:40px}
+  .feat-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:40px}
+  .t-row{grid-template-columns:80px 1fr;gap:24px}
+  .t-row .t-status{grid-column:1/-1;justify-self:start;margin-top:8px}
+  .nav-mid{display:none}
+  .menu-btn{display:flex}
+  .cta-pill{display:none}
+}
+@media(max-width:640px){
+  .shell{padding:0 max(24px, env(safe-area-inset-right)) 0 max(24px, env(safe-area-inset-left))}
+  nav{padding:0 max(24px, env(safe-area-inset-right)) 0 max(24px, env(safe-area-inset-left))}
+  section{padding:80px 0}
+  #hero{padding:130px 0 80px;min-height:auto}
+  h1.hero-h{font-size:clamp(36px,11vw,52px)}
+  .hero-bottom{flex-direction:column;align-items:flex-start;gap:24px}
+  .feat-cell{padding:32px 24px}
+  .vm-card,.contact-card{padding:32px 24px}
+  .philo-feature{padding:32px 24px}
+  .footer-grid{grid-template-columns:1fr;gap:32px}
+  .footer-bottom{flex-direction:column;gap:12px;text-align:center}
+  .brand-mark .mono-tag{display:none}
+  .icon-btn,.menu-btn{width:44px;height:44px}
+  .contact-row{flex-direction:column;align-items:flex-start;gap:8px}
+  .contact-row .c-val{font-size:16px;word-break:break-word}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<a href="#main" class="skip-link">Skip to content</a>
+
+<!-- ══ NAV ══ -->
+<header class="site-header">
+<nav id="nav">
+  <div class="brand-mark">
+    <span>Pyi Hein San</span>
+  </div>
+  <ul class="nav-mid">
+    <li><a href="#about">01 · About</a></li>
+    <li><a href="#philo">02 · PhiLo</a></li>
+    <li><a href="#vision">03 · Vision</a></li>
+    <li><a href="#roadmap">04 · Roadmap</a></li>
+    <li><a href="#contact">05 · Contact</a></li>
+  </ul>
+  <div class="nav-end">
+    <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+      <svg id="menuIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+        <line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/>
+      </svg>
+    </button>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="Toggle theme">
+      <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+      </svg>
+    </button>
+    <a href="#contact" class="cta-pill">
+      Get in touch
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+    </a>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobile-menu" hidden>
+  <ul>
+    <li><a href="#about">01 · About</a></li>
+    <li><a href="#philo">02 · PhiLo</a></li>
+    <li><a href="#vision">03 · Vision</a></li>
+    <li><a href="#roadmap">04 · Roadmap</a></li>
+    <li><a href="#contact">05 · Contact</a></li>
+  </ul>
+</div>
+</header>
+
+<main id="main">
+<!-- ══ HERO ══ -->
+<section id="hero">
+  <div class="shell">
+    <div class="hero-grid">
+      <div>
+        <div class="hero-meta">
+          <div class="status-dot"></div>
+          <span class="status-text">Founder · Yangon, Myanmar</span>
+        </div>
+        <h1 class="hero-h">
+          <span class="hero-name">
+            <span class="hero-line">Pyi Hein</span>
+            <span class="hero-line">San@</span>
+            <span class="hero-line">Henry</span>
+          </span>
+          <span class="hero-tag">
+            <span class="hero-tag-line muted">building the</span>
+            <span class="hero-tag-line accent">quiet</span>
+            <span class="hero-tag-line accent">machinery</span>
+          </span>
+        </h1>
+        <div class="hero-bottom">
+          <div class="hero-role-block">
+            <p class="hero-role">Founder &amp; CEO of <strong>PhiLo</strong> — a Myanmar-based software company building the next generation of business technology. <span class="light">Currently shipping PhiLo POS for retail.</span></p>
+          </div>
+          <div class="hero-actions">
+            <a href="#philo" class="btn-solid">
+              View PhiLo
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+            <a href="#contact" class="btn-line">
+              Get in touch
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="portrait-wrap reveal d2">
+        <div class="portrait">
+          <img src="assets/portrait.jpg" alt="Portrait of Pyi Hein San" width="1200" height="1600" loading="lazy" decoding="async">
+          <div class="portrait-num">01 / 01</div>
+          <div class="portrait-meta">
+            <div class="pm-l">Founder Portrait</div>
+            <div class="pm-r">Yangon · 2026</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ MARQUEE ══ -->
+<div class="strip">
+  <div class="strip-track">
+    <div class="strip-item">Entrepreneur <span class="star">✦</span></div>
+    <div class="strip-item">Product Builder <span class="star">✦</span></div>
+    <div class="strip-item">Founder <span class="star">✦</span></div>
+    <div class="strip-item">Technology Enthusiast <span class="star">✦</span></div>
+    <div class="strip-item">Business Strategist <span class="star">✦</span></div>
+    <div class="strip-item">SaaS Builder <span class="star">✦</span></div>
+    <div class="strip-item">Entrepreneur <span class="star">✦</span></div>
+    <div class="strip-item">Product Builder <span class="star">✦</span></div>
+    <div class="strip-item">Founder <span class="star">✦</span></div>
+    <div class="strip-item">Technology Enthusiast <span class="star">✦</span></div>
+    <div class="strip-item">Business Strategist <span class="star">✦</span></div>
+    <div class="strip-item">SaaS Builder <span class="star">✦</span></div>
+  </div>
+</div>
+
+<!-- ══ ABOUT ══ -->
+<section id="about">
+  <div class="shell">
+    <div class="section-head reveal">
+      <div class="head-label"><span class="kicker">01 — About</span></div>
+      <h2>An entrepreneur building <em>quietly,</em> deliberately.</h2>
+    </div>
+    <div class="about-body">
+      <div class="reveal">
+        <div class="about-card">
+          <div class="about-info-row"><span class="l">Name</span><span class="r">Pyi Hein San</span></div>
+          <div class="about-info-row"><span class="l">Role</span><span class="r">Founder &amp; CEO</span></div>
+          <div class="about-info-row"><span class="l">Company</span><span class="r">PhiLo</span></div>
+          <div class="about-info-row"><span class="l">Based in</span><span class="r">Yangon, Myanmar</span></div>
+          <div class="about-info-row"><span class="l">Building</span><span class="r">PhiLo POS</span></div>
+          <div class="about-info-row"><span class="l">Status</span><span class="r" style="color:#10B981">Available</span></div>
+        </div>
+        <div class="identity">
+          <span>Entrepreneur</span>
+          <span>Product Builder</span>
+          <span>Founder</span>
+          <span>Strategist</span>
+          <span>SaaS</span>
+        </div>
+      </div>
+      <div class="about-prose reveal d2">
+        <p>I started <strong>PhiLo</strong> because I saw retail owners across Myanmar working twice as hard as they needed to — held back not by ambition but by tools never designed for them.</p>
+        <p>Most enterprise software is built for somewhere else. I'm building for here: the shop owner who counts inventory by hand, the manager who runs three branches from a notebook, the family business ready to grow but waiting for the right system to grow with them.</p>
+        <div class="pull">"Great technology should be simple, powerful, and accessible to every business — not just the large ones."</div>
+        <p>That belief shapes every product decision I make. PhiLo POS is just the beginning.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PHILO TECH ══ -->
+<section id="philo">
+  <div class="shell">
+    <div class="section-head reveal">
+      <div class="head-label"><span class="kicker">02 — PhiLo</span></div>
+      <h2>The flagship — <em>PhiLo POS.</em></h2>
+    </div>
+    <div class="philo-feature reveal d1">
+      <div class="philo-corner">Brand · 2026</div>
+      <div class="philo-feature-grid">
+        <div class="philo-mark-display">
+          <img src="assets/philo-logo.jpg" alt="PhiLo logo" width="800" height="800" loading="lazy" decoding="async">
+          <div class="philo-tagline">Designed in Myanmar</div>
+        </div>
+        <div class="philo-text">
+          <h3>Built for how Myanmar businesses <em>actually</em> work.</h3>
+          <p>PhiLo POS is a complete point-of-sale and business management system designed for retail shops, restaurants, and multi-branch operations across Myanmar. Fast, reliable, offline-ready, and built for owners — not enterprise IT departments.</p>
+          <a href="https://philo.asia" target="_blank" rel="noopener" class="philo-link">
+            Visit philo.asia
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FEATURES ══ -->
+<section>
+  <div class="shell">
+    <div class="section-head reveal">
+      <div class="head-label"><span class="kicker">02.5 — Capabilities</span></div>
+      <h2>Six things <em>every</em> business needs. <br>One system that delivers them.</h2>
+    </div>
+    <div class="feat-grid reveal">
+      <div class="feat-cell">
+        <div class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+        <span class="feat-num">01</span>
+        <h4>Lightning checkout</h4>
+        <p>Process transactions in under a second. Queues stay short. Customers stay happy.</p>
+      </div>
+      <div class="feat-cell">
+        <div class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg></div>
+        <span class="feat-num">02</span>
+        <h4>Living inventory</h4>
+        <p>Real-time stock that updates with every sale, with smart alerts before you run out.</p>
+      </div>
+      <div class="feat-cell">
+        <div class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div>
+        <span class="feat-num">03</span>
+        <h4>Real analytics</h4>
+        <p>Daily, weekly, monthly reports that translate numbers into clear next actions.</p>
+      </div>
+      <div class="feat-cell">
+        <div class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l22 22"/><path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55"/><path d="M5 12.55a10.94 10.94 0 0 1 5.17-2.39"/><path d="M10.71 5.05A16 16 0 0 1 22.58 9"/><path d="M1.42 9a15.91 15.91 0 0 1 4.7-2.88"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg></div>
+        <span class="feat-num">04</span>
+        <h4>Offline-first</h4>
+        <p>Keep selling without internet. Everything syncs the moment you're back online.</p>
+      </div>
+      <div class="feat-cell">
+        <div class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg></div>
+        <span class="feat-num">05</span>
+        <h4>Multi-branch</h4>
+        <p>One dashboard. Every location. Unified inventory, unified reporting, real visibility.</p>
+      </div>
+      <div class="feat-cell">
+        <div class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+        <span class="feat-num">06</span>
+        <h4>Role-based access</h4>
+        <p>Owner, manager, cashier — each role sees exactly what they need. Nothing more.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ VISION & MISSION ══ -->
+<section id="vision">
+  <div class="shell">
+    <div class="section-head reveal">
+      <div class="head-label"><span class="kicker">03 — Why</span></div>
+      <h2>The reason <em>any of this</em> exists.</h2>
+    </div>
+    <div class="vm-grid">
+      <div class="vm-card vm-vision reveal d1">
+        <span class="vm-label">Vision</span>
+        <p class="vm-text">A Myanmar where <em>every business</em> — from a street-side shop to a multi-branch chain — has access to technology once reserved for the world's largest enterprises.</p>
+      </div>
+      <div class="vm-card vm-mission reveal d2">
+        <span class="vm-label">Mission</span>
+        <p class="vm-text">To build <em>practical, affordable, powerful</em> software that helps Myanmar businesses work smarter, grow faster, and compete with confidence.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ ROADMAP ══ -->
+<section id="roadmap">
+  <div class="shell">
+    <div class="section-head reveal">
+      <div class="head-label"><span class="kicker">04 — Roadmap</span></div>
+      <h2>What's <em>next.</em></h2>
+    </div>
+    <div class="timeline-rows reveal">
+      <div class="t-row">
+        <div class="t-year">2025</div>
+        <div class="t-content">
+          <h4>Ship PhiLo POS</h4>
+          <p>Launch the flagship product for retail businesses across Myanmar.</p>
+        </div>
+        <div class="t-status live">Shipped</div>
+      </div>
+      <div class="t-row">
+        <div class="t-year">2026</div>
+        <div class="t-content">
+          <h4>Scale &amp; expand</h4>
+          <p>Grow PhiLo POS across Myanmar cities. Launch multi-branch features and advanced analytics.</p>
+        </div>
+        <div class="t-status now">In progress</div>
+      </div>
+      <div class="t-row">
+        <div class="t-year">2027+</div>
+        <div class="t-content">
+          <h4>New products</h4>
+          <p>Launch the next generation of business tools — accounting, HR, and beyond.</p>
+        </div>
+        <div class="t-status next">Planned</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CONTACT ══ -->
+<section id="contact">
+  <div class="shell">
+    <div class="contact-grid">
+      <div class="contact-left reveal">
+        <span class="kicker" style="margin-bottom:32px">05 — Contact</span>
+        <h2 style="margin-top:24px">Let's <em>talk.</em></h2>
+        <p>Whether you're a partner, an investor, or simply curious about what we're building — I'd love to hear from you.</p>
+        <div class="contact-list">
+          <a class="contact-row" href="mailto:pyiheinsan88@gmail.com">
+            <span class="c-l">Email · Personal</span>
+            <span class="c-val">pyiheinsan88@gmail.com<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span>
+          </a>
+          <a class="contact-row" href="mailto:admin@philo.asia">
+            <span class="c-l">Email · Business</span>
+            <span class="c-val">admin@philo.asia<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span>
+          </a>
+          <a class="contact-row" href="tel:09750466350">
+            <span class="c-l">Phone</span>
+            <span class="c-val">09 750 466 350<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span>
+          </a>
+          <a class="contact-row" href="https://www.facebook.com/share/1D45jQBzid/?mibextid=wwXIfr" target="_blank" rel="noopener">
+            <span class="c-l">Facebook · Messenger</span>
+            <span class="c-val">Pyi Hein San<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span>
+          </a>
+        </div>
+      </div>
+      <div class="contact-card reveal d2">
+        <span class="kicker" style="margin-bottom:24px;display:flex">Or — send a message</span>
+        <form id="contactForm" style="margin-top:24px">
+          <div class="fld">
+            <label for="contact-name">Your name</label>
+            <input id="contact-name" name="name" type="text" placeholder="Ko Aung" autocomplete="name" required>
+          </div>
+          <div class="fld">
+            <label for="contact-email">Email</label>
+            <input id="contact-email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+          </div>
+          <div class="fld">
+            <label for="contact-subject">Subject</label>
+            <input id="contact-subject" name="subject" type="text" placeholder="Partnership · Investment · Demo" autocomplete="off">
+          </div>
+          <div class="fld">
+            <label for="contact-message">Message</label>
+            <textarea id="contact-message" name="message" placeholder="Tell me what's on your mind..." required></textarea>
+          </div>
+          <button class="send-btn" type="submit" id="sendBtn">
+            Send message
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="shell">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="brand-mark">Pyi Hein San<span class="mono-tag">Founder/CEO</span></div>
+        <p>Building the next generation of business technology for Myanmar — through PhiLo and what comes after.</p>
+      </div>
+      <div>
+        <div class="footer-col-title">Navigate</div>
+        <ul class="footer-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#philo">PhiLo</a></li>
+          <li><a href="#vision">Vision</a></li>
+          <li><a href="#roadmap">Roadmap</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Connect</div>
+        <ul class="footer-links">
+          <li><a href="https://philo.asia" target="_blank" rel="noopener">philo.asia ↗</a></li>
+          <li><a href="https://www.facebook.com/share/1D45jQBzid/?mibextid=wwXIfr" target="_blank" rel="noopener">Facebook ↗</a></li>
+          <li><a href="mailto:pyiheinsan88@gmail.com">Email</a></li>
+          <li><a href="tel:09750466350">Phone</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Colophon</div>
+        <ul class="footer-links">
+          <li>Walone · Futura PT</li>
+          <li>Hand-built · 2026</li>
+          <li>Yangon, Myanmar</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 <span class="b-em">Pyi Hein San</span> · All rights reserved</span>
+      <span>Made in Myanmar 🇲🇲</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+const html = document.documentElement;
+const tbtn = document.getElementById('themeBtn');
+const ticn = document.getElementById('themeIcon');
+const moon = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />';
+const sun = '<circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="6.34" y2="6.34"/><line x1="17.66" y1="17.66" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="6.34" y2="17.66"/><line x1="17.66" y1="6.34" x2="19.07" y2="4.93"/>';
+
+function setIcon() {
+  ticn.innerHTML = html.dataset.theme === 'dark' ? moon : sun;
+}
+
+const saved = localStorage.getItem('theme');
+const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+html.dataset.theme = saved ?? (prefersDark ? 'dark' : 'light');
+setIcon();
+
+tbtn.addEventListener('click', () => {
+  html.dataset.theme = html.dataset.theme === 'dark' ? 'light' : 'dark';
+  localStorage.setItem('theme', html.dataset.theme);
+  setIcon();
+});
+
+const menuBtn = document.getElementById('menuBtn');
+const mobileMenu = document.getElementById('mobile-menu');
+const menuIcon = document.getElementById('menuIcon');
+const menuOpen = '<line x1="6" y1="6" x2="18" y2="18"/><line x1="6" y1="18" x2="18" y2="6"/>';
+const menuClosed = '<line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/>';
+
+function closeMenu() {
+  mobileMenu.classList.remove('open');
+  mobileMenu.hidden = true;
+  menuBtn.setAttribute('aria-expanded', 'false');
+  menuBtn.setAttribute('aria-label', 'Open menu');
+  menuIcon.innerHTML = menuClosed;
+}
+
+function openMenu() {
+  mobileMenu.classList.add('open');
+  mobileMenu.hidden = false;
+  menuBtn.setAttribute('aria-expanded', 'true');
+  menuBtn.setAttribute('aria-label', 'Close menu');
+  menuIcon.innerHTML = menuOpen;
+}
+
+menuBtn.addEventListener('click', () => {
+  if (mobileMenu.classList.contains('open')) closeMenu();
+  else openMenu();
+});
+
+mobileMenu.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', closeMenu);
+});
+
+document.getElementById('contactForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const btn = document.getElementById('sendBtn');
+  btn.textContent = 'Message sent ✓';
+  btn.disabled = true;
+});
+
+const nav = document.getElementById('nav');
+const header = document.querySelector('.site-header');
+addEventListener('scroll', () => {
+  const scrolled = scrollY > 40;
+  nav.classList.toggle('scrolled', scrolled);
+  header.classList.toggle('scrolled', scrolled);
+}, { passive: true });
+
+const io = new IntersectionObserver(
+  (entries) => entries.forEach((e) => {
+    if (e.isIntersecting) {
+      e.target.classList.add('in');
+      io.unobserve(e.target);
+    }
+  }),
+  { threshold: 0.1 }
+);
+document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+</script>
+</body>
+</html>

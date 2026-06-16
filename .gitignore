@@ -1,0 +1,7 @@
+.DS_Store
+.claude/
+*.HEIC
+.cursor/
+
+# Source assets (web copies live in assets/)
+Philo/
