@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Philo Tech — Modern Retail Technology for Myanmar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --n950:#04080F;--n900:#070D1A;--n800:#0D1526;--n700:#162035;--n600:#1E2D4F;--n500:#2A3F6F;
+  --c500:#06B6D4;--c400:#22D3EE;--c300:#67E8F9;
+  --g500:#10B981;
+  --w:#FFFFFF;--g100:#F1F5F9;--g300:#CBD5E1;--g400:#94A3B8;--g500b:#64748B;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',-apple-system,sans-serif;background:var(--n900);color:var(--w);overflow-x:hidden;line-height:1.6}
+h1,h2,h3,h4{font-family:'Plus Jakarta Sans',sans-serif;line-height:1.15}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:20px 60px;display:flex;align-items:center;justify-content:space-between;transition:all .3s}
+nav.scrolled{background:rgba(7,13,26,.88);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid rgba(6,182,212,.12);padding:14px 60px}
+.logo{display:flex;align-items:center;gap:10px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:20px;text-decoration:none;color:var(--w)}
+.logo-mark{width:36px;height:36px;background:var(--c500);border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:900;color:var(--n900)}
+.nav-links{display:flex;gap:32px;list-style:none}
+.nav-links a{color:var(--g400);text-decoration:none;font-size:14px;font-weight:500;transition:color .2s}
+.nav-links a:hover{color:var(--w)}
+.nav-cta{background:var(--c500)!important;color:var(--n900)!important;padding:8px 20px;border-radius:8px;font-weight:700!important}
+.nav-cta:hover{background:var(--c400)!important}
+
+/* HERO */
+#hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:130px 80px 80px;gap:60px;position:relative;overflow:hidden}
+#hero::before{content:'';position:absolute;top:-200px;right:-150px;width:700px;height:700px;background:radial-gradient(circle,rgba(6,182,212,.10) 0%,transparent 70%);pointer-events:none}
+#hero::after{content:'';position:absolute;bottom:-100px;left:-100px;width:500px;height:500px;background:radial-gradient(circle,rgba(6,182,212,.05) 0%,transparent 70%);pointer-events:none}
+.badge{display:inline-flex;align-items:center;gap:8px;background:rgba(6,182,212,.1);border:1px solid rgba(6,182,212,.3);color:var(--c400);padding:6px 14px;border-radius:100px;font-size:13px;font-weight:600;margin-bottom:24px;font-family:'Plus Jakarta Sans',sans-serif}
+.badge-dot{width:6px;height:6px;background:var(--c500);border-radius:50%;animation:pulsedot 2s infinite}
+@keyframes pulsedot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.8)}}
+h1.hero-title{font-size:clamp(38px,5.5vw,70px);font-weight:800;letter-spacing:-2px;margin-bottom:20px}
+h1.hero-title span{background:linear-gradient(135deg,var(--c400),var(--c300));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-sub{font-size:18px;color:var(--g400);line-height:1.65;margin-bottom:40px;max-width:460px}
+.hero-btns{display:flex;gap:16px;align-items:center;margin-bottom:64px;flex-wrap:wrap}
+.btn-primary{background:var(--c500);color:var(--n900);padding:14px 28px;border-radius:10px;font-weight:700;font-size:15px;text-decoration:none;font-family:'Plus Jakarta Sans',sans-serif;transition:all .2s;display:inline-flex;align-items:center;gap:8px}
+.btn-primary:hover{background:var(--c400);transform:translateY(-2px);box-shadow:0 12px 32px rgba(6,182,212,.3)}
+.btn-ghost{color:var(--w);padding:14px 28px;border-radius:10px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid rgba(255,255,255,.15);transition:all .2s;display:inline-flex;align-items:center;gap:8px}
+.btn-ghost:hover{border-color:rgba(255,255,255,.35);background:rgba(255,255,255,.05)}
+.stats{display:flex;gap:40px}
+.stat-num{font-family:'Plus Jakarta Sans',sans-serif;font-size:34px;font-weight:800;line-height:1}
+.stat-num sup{color:var(--c500);font-size:.6em}
+.stat-lbl{font-size:13px;color:var(--g500b);margin-top:5px}
+
+/* POS TERMINAL */
+.terminal-wrap{position:relative;display:flex;justify-content:center;align-items:center}
+.terminal{width:300px;background:var(--n800);border-radius:20px;border:1px solid rgba(6,182,212,.2);box-shadow:0 40px 100px rgba(0,0,0,.6),0 0 0 1px rgba(6,182,212,.08);overflow:hidden;animation:float 4s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-14px) rotate(.4deg)}}
+.t-header{background:var(--n700);padding:12px 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.06)}
+.t-title{font-family:'Plus Jakarta Sans',sans-serif;font-size:12px;font-weight:700;color:var(--g400);letter-spacing:.5px;text-transform:uppercase}
+.t-live{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--g500b)}
+.t-live-dot{width:6px;height:6px;background:#10B981;border-radius:50%;animation:pulsedot 1.5s infinite}
+.t-body{padding:16px}
+.t-items{margin-bottom:12px;min-height:90px}
+.t-item{display:flex;justify-content:space-between;font-size:12px;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.05);opacity:0;transform:translateX(-8px);transition:all .4s}
+.t-item.in{opacity:1;transform:translateX(0)}
+.t-item-name{color:var(--g300);font-weight:500}
+.t-item-price{color:var(--w);font-weight:700;font-family:'Plus Jakarta Sans',sans-serif}
+.t-divider{height:1px;background:rgba(6,182,212,.2);margin:10px 0}
+.t-total-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.t-total-lbl{font-size:12px;color:var(--g400)}
+.t-total-amt{font-family:'Plus Jakarta Sans',sans-serif;font-size:20px;font-weight:800}
+.t-pay{width:100%;padding:11px;background:var(--c500);border:none;border-radius:10px;color:var(--n900);font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:13px;cursor:pointer;position:relative;overflow:hidden;transition:all .3s}
+.t-success{position:absolute;inset:0;background:#10B981;display:flex;align-items:center;justify-content:center;gap:6px;font-weight:700;font-size:13px;color:#fff;opacity:0;transition:opacity .4s;border-radius:10px}
+.t-success.show{opacity:1}
+.float-card{position:absolute;background:var(--n700);border:1px solid rgba(6,182,212,.2);border-radius:12px;padding:10px 14px;display:flex;align-items:center;gap:10px;box-shadow:0 8px 24px rgba(0,0,0,.4);font-size:12px}
+.fc1{top:10px;right:-20px;animation:fbf 5s ease-in-out infinite}
+.fc2{bottom:50px;left:-40px;animation:fbf 5s ease-in-out infinite;animation-delay:-2.5s}
+@keyframes fbf{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.fc-icon{width:28px;height:28px;background:rgba(6,182,212,.15);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.fc-lbl{font-size:11px;color:var(--g400)}
+.fc-val{font-weight:700;font-family:'Plus Jakarta Sans',sans-serif;color:var(--w);font-size:13px}
+
+/* SECTIONS */
+section{padding:100px 80px}
+.sec-tag{display:inline-block;color:var(--c500);font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:12px;font-family:'Plus Jakarta Sans',sans-serif}
+.sec-title{font-size:clamp(28px,3.5vw,48px);font-weight:800;letter-spacing:-1px;margin-bottom:16px}
+.sec-sub{font-size:17px;color:var(--g400);line-height:1.7;max-width:560px}
+
+/* ABOUT */
+#about{background:var(--n800)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.about-quote{background:var(--n700);border-left:3px solid var(--c500);border-radius:0 12px 12px 0;padding:22px 26px;margin-top:32px}
+.about-quote p{font-size:15px;color:var(--g300);line-height:1.7;font-style:italic}
+.about-quote footer{margin-top:10px;font-size:13px;color:var(--c400);font-weight:600;font-family:'Plus Jakarta Sans',sans-serif}
+.founder-card{background:var(--n900);border:1px solid rgba(6,182,212,.15);border-radius:20px;padding:40px;text-align:center}
+.f-avatar{width:76px;height:76px;background:linear-gradient(135deg,var(--c500),var(--n500));border-radius:50%;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800;font-family:'Plus Jakarta Sans',sans-serif;color:var(--n900)}
+.f-name{font-family:'Plus Jakarta Sans',sans-serif;font-size:20px;font-weight:700;margin-bottom:4px}
+.f-role{font-size:13px;color:var(--c400);font-weight:600;margin-bottom:16px}
+.f-bio{font-size:14px;color:var(--g400);line-height:1.7}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;justify-content:center}
+.tag{background:rgba(6,182,212,.1);color:var(--c400);border:1px solid rgba(6,182,212,.2);padding:4px 12px;border-radius:100px;font-size:12px;font-weight:600;font-family:'Plus Jakarta Sans',sans-serif}
+
+/* PRODUCT */
+#product{position:relative}
+.product-hd{text-align:center;max-width:600px;margin:0 auto 64px}
+.product-hd .sec-sub{margin:0 auto}
+.pos-preview{background:var(--n800);border:1px solid rgba(6,182,212,.15);border-radius:24px;overflow:hidden;max-width:900px;margin:0 auto;box-shadow:0 60px 120px rgba(0,0,0,.5)}
+.pos-bar{background:var(--n700);padding:14px 24px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.06)}
+.pos-dots{display:flex;gap:7px}
+.pos-dot{width:10px;height:10px;border-radius:50%}
+.pos-dot:nth-child(1){background:#FF5F57}.pos-dot:nth-child(2){background:#FEBC2E}.pos-dot:nth-child(3){background:#28C840}
+.pos-bar-title{font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;font-weight:600;color:var(--g400)}
+.pos-body{display:grid;grid-template-columns:1fr 280px;min-height:340px}
+.pos-left{padding:24px;border-right:1px solid rgba(255,255,255,.06)}
+.pos-grid-title{font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;font-weight:700;color:var(--g500b);text-transform:uppercase;letter-spacing:1px;margin-bottom:16px}
+.pos-items{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pos-item{background:var(--n700);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:14px;cursor:pointer;transition:all .2s;user-select:none}
+.pos-item:hover{border-color:var(--c500);background:rgba(6,182,212,.08)}
+.pi-emoji{font-size:22px;margin-bottom:8px}
+.pi-name{font-size:11px;color:var(--g300);font-weight:500;margin-bottom:4px}
+.pi-price{font-size:12px;color:var(--w);font-weight:700;font-family:'Plus Jakarta Sans',sans-serif}
+.pos-right{padding:20px;background:var(--n900)}
+.pos-cart-title{font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;font-weight:700;color:var(--g400);text-transform:uppercase;letter-spacing:1px;margin-bottom:14px}
+.pos-cart-items{margin-bottom:14px;min-height:100px}
+.pos-cart-item{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.05);font-size:12px}
+.pci-name{color:var(--g300)}.pci-price{color:var(--w);font-weight:700;font-family:'Plus Jakarta Sans',sans-serif}
+.pos-totals{border-top:1px solid rgba(6,182,212,.2);padding-top:12px;margin-bottom:14px}
+.pos-total-line{display:flex;justify-content:space-between;font-size:12px;color:var(--g500b);margin-bottom:5px}
+.pos-total-line.big{font-size:15px;color:var(--w);font-weight:700;font-family:'Plus Jakarta Sans',sans-serif}
+.pos-pay{width:100%;background:var(--c500);border:none;padding:10px;border-radius:8px;color:var(--n900);font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:13px;cursor:pointer;transition:all .2s}
+.pos-pay:hover{background:var(--c400)}
+
+/* FEATURES */
+#features{background:var(--n800)}
+.feat-hd{text-align:center;margin-bottom:64px}
+.feat-hd .sec-sub{margin:0 auto}
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.feat-card{background:var(--n900);border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:28px;transition:all .3s}
+.feat-card:hover{border-color:rgba(6,182,212,.3);transform:translateY(-4px);box-shadow:0 20px 40px rgba(0,0,0,.3)}
+.feat-icon{width:48px;height:48px;background:rgba(6,182,212,.1);border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:16px;font-size:22px}
+.feat-title{font-family:'Plus Jakarta Sans',sans-serif;font-size:17px;font-weight:700;margin-bottom:8px}
+.feat-desc{font-size:14px;color:var(--g400);line-height:1.65}
+
+/* WHO */
+#who{}
+.who-hd{text-align:center;max-width:560px;margin:0 auto 48px}
+.who-hd .sec-sub{margin:0 auto}
+.who-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.who-card{background:var(--n800);border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:32px;transition:all .3s}
+.who-card:hover{border-color:rgba(6,182,212,.25);background:var(--n700)}
+.who-icon{font-size:36px;margin-bottom:16px}
+.who-title{font-family:'Plus Jakarta Sans',sans-serif;font-size:18px;font-weight:700;margin-bottom:10px}
+.who-desc{font-size:14px;color:var(--g400);line-height:1.65}
+
+/* PRICING */
+#pricing{background:var(--n800)}
+.pricing-hd{text-align:center;margin-bottom:64px}
+.pricing-hd .sec-sub{margin:0 auto}
+.pricing-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;max-width:800px;margin:0 auto}
+.plan{background:var(--n900);border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:36px;position:relative}
+.plan.featured{border-color:var(--c500);background:rgba(6,182,212,.05)}
+.plan-badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--c500);color:var(--n900);font-size:11px;font-weight:700;padding:4px 16px;border-radius:100px;font-family:'Plus Jakarta Sans',sans-serif;white-space:nowrap}
+.plan-name{font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;font-weight:700;color:var(--g400);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px}
+.plan-price{font-family:'Plus Jakarta Sans',sans-serif;font-size:38px;font-weight:800;margin-bottom:4px}
+.plan-period{font-size:13px;color:var(--g500b);margin-bottom:24px}
+.plan-feats{list-style:none;margin-bottom:32px}
+.plan-feats li{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--g300);padding:7px 0;border-bottom:1px solid rgba(255,255,255,.04)}
+.plan-feats li .check{color:var(--c500);font-size:16px}
+.coming-pill{text-align:center;padding:12px;background:rgba(6,182,212,.08);border:1px solid rgba(6,182,212,.2);border-radius:10px;color:var(--c400);font-size:13px;font-weight:600;font-family:'Plus Jakarta Sans',sans-serif}
+
+/* CONTACT */
+#contact{}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+.contact-detail{display:flex;align-items:center;gap:14px;margin-top:24px;color:var(--g300);font-size:15px}
+.contact-icon{width:40px;height:40px;background:rgba(6,182,212,.1);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.cform{background:var(--n800);border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:36px}
+.cform label{display:block;font-size:13px;font-weight:600;color:var(--g400);margin-bottom:8px;font-family:'Plus Jakarta Sans',sans-serif}
+.cform input,.cform textarea{width:100%;background:var(--n900);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:12px 16px;color:var(--w);font-size:14px;font-family:'Inter',sans-serif;outline:none;transition:border-color .2s;margin-bottom:18px}
+.cform input:focus,.cform textarea:focus{border-color:var(--c500)}
+.cform textarea{height:100px;resize:none}
+.cform-btn{width:100%;background:var(--c500);border:none;padding:14px;border-radius:10px;color:var(--n900);font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:15px;cursor:pointer;transition:all .2s}
+.cform-btn:hover{background:var(--c400);transform:translateY(-1px);box-shadow:0 8px 24px rgba(6,182,212,.3)}
+
+/* FOOTER */
+footer{background:var(--n950);border-top:1px solid rgba(255,255,255,.06);padding:60px 80px 40px}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr;gap:60px;margin-bottom:48px}
+.footer-brand p{color:var(--g500b);font-size:14px;line-height:1.7;margin-top:14px;max-width:300px}
+.footer-col-title{font-family:'Plus Jakarta Sans',sans-serif;font-size:12px;font-weight:700;color:var(--w);text-transform:uppercase;letter-spacing:1px;margin-bottom:16px}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:10px}
+.footer-links a{color:var(--g500b);text-decoration:none;font-size:14px;transition:color .2s}
+.footer-links a:hover{color:var(--c400)}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(255,255,255,.06);padding-top:28px}
+.footer-copy{font-size:13px;color:var(--g500b)}
+.footer-copy span{color:var(--c500)}
+
+/* SCROLL ANIMATION */
+.fade-up{opacity:0;transform:translateY(28px);transition:opacity .65s ease,transform .65s ease}
+.fade-up.in{opacity:1;transform:translateY(0)}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}.d5{transition-delay:.5s}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  #hero{grid-template-columns:1fr;padding:110px 28px 70px}
+  .terminal-wrap{display:none}
+  section{padding:70px 28px}
+  .about-grid,.contact-grid{grid-template-columns:1fr;gap:40px}
+  .feat-grid,.who-grid,.pricing-grid,.footer-top{grid-template-columns:1fr}
+  nav{padding:16px 28px}
+  nav.scrolled{padding:12px 28px}
+  .nav-links{display:none}
+  .pos-body{grid-template-columns:1fr}
+  .pos-right{display:none}
+  .stats{gap:24px;flex-wrap:wrap}
+  footer{padding:48px 28px 32px}
+  .footer-bottom{flex-direction:column;gap:12px;text-align:center}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="mainnav">
+  <a class="logo" href="#">
+    <div class="logo-mark">P</div>
+    Philo Tech
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#product">Product</a></li>
+    <li><a href="#features">Features</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#contact" class="nav-cta">Get in Touch</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div>
+    <div class="badge"><div class="badge-dot"></div>Philo Tech &nbsp;·&nbsp; Myanmar's Enterprise POS</div>
+    <h1 class="hero-title">Built for<br><span>Modern Retail.</span></h1>
+    <p class="hero-sub">Philo POS empowers retail businesses in Myanmar with fast, reliable, and intelligent point-of-sale technology — built for how you actually work.</p>
+    <div class="hero-btns">
+      <a href="#product" class="btn-primary">Explore Philo POS &rarr;</a>
+      <a href="#contact" class="btn-ghost">Request a Demo</a>
+    </div>
+    <div class="stats">
+      <div>
+        <div class="stat-num" data-count="500">0<sup>+</sup></div>
+        <div class="stat-lbl">Businesses Ready</div>
+      </div>
+      <div>
+        <div class="stat-num" data-count="99">0<sup>%</sup></div>
+        <div class="stat-lbl">Uptime Guaranteed</div>
+      </div>
+      <div>
+        <div class="stat-num" data-count="24">0<sup>/7</sup></div>
+        <div class="stat-lbl">Support Available</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="terminal-wrap">
+    <div class="float-card fc1">
+      <div class="fc-icon">📊</div>
+      <div><div class="fc-lbl">Today's Revenue</div><div class="fc-val">MMK 2,450,000</div></div>
+    </div>
+    <div class="float-card fc2">
+      <div class="fc-icon">✅</div>
+      <div><div class="fc-lbl">Transactions</div><div class="fc-val">128 today</div></div>
+    </div>
+    <div class="terminal">
+      <div class="t-header">
+        <div class="t-title">Philo POS</div>
+        <div class="t-live"><div class="t-live-dot"></div>Live</div>
+      </div>
+      <div class="t-body">
+        <div class="t-items" id="cartItems"></div>
+        <div class="t-divider"></div>
+        <div class="t-total-row">
+          <div class="t-total-lbl">Total</div>
+          <div class="t-total-amt" id="cartTotal">MMK 0</div>
+        </div>
+        <button class="t-pay" id="payBtn">
+          Process Payment
+          <div class="t-success" id="paySuccess">✓ Payment Confirmed</div>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="fade-up">
+      <div class="sec-tag">About Philo Tech</div>
+      <h2 class="sec-title">Technology That Works<br>for Myanmar Retail</h2>
+      <p class="sec-sub">Philo Tech is a Myanmar-based software company on a mission to modernize how retail businesses operate. We build tools that are fast, reliable, and actually designed for the way businesses here work.</p>
+      <div class="about-quote">
+        <p>"We started Philo Tech because we saw retail owners struggling with outdated tools that weren't built for Myanmar's market. Philo POS is the product we wished existed."</p>
+        <footer>— Pyi Hein San, Founder &amp; CEO</footer>
+      </div>
+    </div>
+    <div class="fade-up d2">
+      <div class="founder-card">
+        <div class="f-avatar">P</div>
+        <div class="f-name">Pyi Hein San</div>
+        <div class="f-role">Founder &amp; CEO, Philo Tech</div>
+        <p class="f-bio">Building Philo POS for modern retail businesses in Myanmar. Passionate about making enterprise-grade technology accessible to every business owner.</p>
+        <div class="tags">
+          <span class="tag">Myanmar</span>
+          <span class="tag">Retail Tech</span>
+          <span class="tag">SaaS</span>
+          <span class="tag">POS Systems</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCT SHOWCASE -->
+<section id="product">
+  <div class="product-hd fade-up">
+    <div class="sec-tag">Philo POS</div>
+    <h2 class="sec-title">Everything You Need at the Counter</h2>
+    <p class="sec-sub">A full-featured point-of-sale system built for speed, clarity, and reliability — even when the internet isn't perfect.</p>
+  </div>
+  <div class="pos-preview fade-up d2">
+    <div class="pos-bar">
+      <div class="pos-dots"><div class="pos-dot"></div><div class="pos-dot"></div><div class="pos-dot"></div></div>
+      <div class="pos-bar-title">Philo POS &nbsp;·&nbsp; New Transaction</div>
+      <div style="width:60px"></div>
+    </div>
+    <div class="pos-body">
+      <div class="pos-left">
+        <div class="pos-grid-title">Products</div>
+        <div class="pos-items">
+          <div class="pos-item"><div class="pi-emoji">🥤</div><div class="pi-name">Soft Drink</div><div class="pi-price">500 MMK</div></div>
+          <div class="pos-item"><div class="pi-emoji">🍜</div><div class="pi-name">Noodles</div><div class="pi-price">2,500 MMK</div></div>
+          <div class="pos-item"><div class="pi-emoji">☕</div><div class="pi-name">Coffee</div><div class="pi-price">1,500 MMK</div></div>
+          <div class="pos-item"><div class="pi-emoji">🍱</div><div class="pi-name">Lunch Set</div><div class="pi-price">4,000 MMK</div></div>
+          <div class="pos-item"><div class="pi-emoji">🧃</div><div class="pi-name">Juice</div><div class="pi-price">1,000 MMK</div></div>
+          <div class="pos-item"><div class="pi-emoji">🍰</div><div class="pi-name">Dessert</div><div class="pi-price">3,000 MMK</div></div>
+        </div>
+      </div>
+      <div class="pos-right">
+        <div class="pos-cart-title">Current Order</div>
+        <div class="pos-cart-items">
+          <div class="pos-cart-item"><span class="pci-name">Noodles &times; 2</span><span class="pci-price">5,000</span></div>
+          <div class="pos-cart-item"><span class="pci-name">Coffee &times; 1</span><span class="pci-price">1,500</span></div>
+          <div class="pos-cart-item"><span class="pci-name">Soft Drink &times; 3</span><span class="pci-price">1,500</span></div>
+        </div>
+        <div class="pos-totals">
+          <div class="pos-total-line"><span>Subtotal</span><span>8,000 MMK</span></div>
+          <div class="pos-total-line"><span>Tax (5%)</span><span>400 MMK</span></div>
+          <div class="pos-total-line big"><span>Total</span><span>8,400 MMK</span></div>
+        </div>
+        <button class="pos-pay">Process Payment</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="feat-hd fade-up">
+    <div class="sec-tag">Key Features</div>
+    <h2 class="sec-title">Everything in One Place</h2>
+    <p class="sec-sub">Philo POS brings together everything a retail business needs — no extra apps, no complexity.</p>
+  </div>
+  <div class="feat-grid">
+    <div class="feat-card fade-up d1"><div class="feat-icon">⚡</div><h3 class="feat-title">Fast Checkout</h3><p class="feat-desc">Process transactions in seconds. Built for speed so queues stay short and customers stay happy.</p></div>
+    <div class="feat-card fade-up d2"><div class="feat-icon">📦</div><h3 class="feat-title">Inventory Management</h3><p class="feat-desc">Track stock in real time. Get alerts before items run out and never oversell again.</p></div>
+    <div class="feat-card fade-up d3"><div class="feat-icon">📊</div><h3 class="feat-title">Sales Analytics</h3><p class="feat-desc">Understand what's selling, when, and to whom. Make smarter decisions with daily reports.</p></div>
+    <div class="feat-card fade-up d4"><div class="feat-icon">🔌</div><h3 class="feat-title">Offline Mode</h3><p class="feat-desc">Keep operating even without internet. Philo POS syncs automatically when you're back online.</p></div>
+    <div class="feat-card fade-up d5"><div class="feat-icon">👥</div><h3 class="feat-title">Multi-User Access</h3><p class="feat-desc">Set roles for cashiers, managers, and admins. Everyone sees exactly what they need.</p></div>
+    <div class="feat-card fade-up d1"><div class="feat-icon">🧾</div><h3 class="feat-title">Digital Receipts</h3><p class="feat-desc">Send receipts via SMS or print instantly. Keep records clean and customers informed.</p></div>
+  </div>
+</section>
+
+<!-- WHO IT'S FOR -->
+<section id="who">
+  <div class="who-hd fade-up">
+    <div class="sec-tag">Who It's For</div>
+    <h2 class="sec-title">Made for Businesses Like Yours</h2>
+    <p class="sec-sub">Philo POS adapts to how you already operate — whether you run one store or many.</p>
+  </div>
+  <div class="who-grid">
+    <div class="who-card fade-up d1"><div class="who-icon">🏪</div><h3 class="who-title">Retail Shops</h3><p class="who-desc">From clothing stores to convenience shops — manage sales, staff, and stock from a single screen.</p></div>
+    <div class="who-card fade-up d2"><div class="who-icon">🍽️</div><h3 class="who-title">Restaurants &amp; Cafes</h3><p class="who-desc">Table management, order tracking, and kitchen printing — all built into Philo POS.</p></div>
+    <div class="who-card fade-up d3"><div class="who-icon">🏢</div><h3 class="who-title">Multi-Branch Businesses</h3><p class="who-desc">Manage multiple locations from a single dashboard. One system, full visibility everywhere.</p></div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="pricing-hd fade-up">
+    <div class="sec-tag">Pricing</div>
+    <h2 class="sec-title">Simple, Transparent Pricing</h2>
+    <p class="sec-sub">No hidden fees. No complicated tiers. Pay for what your business actually needs.</p>
+  </div>
+  <div class="pricing-grid">
+    <div class="plan fade-up d1">
+      <div class="plan-name">Starter</div>
+      <div class="plan-price">Coming Soon</div>
+      <div class="plan-period">Perfect for single-location businesses</div>
+      <ul class="plan-feats">
+        <li><span class="check">✓</span><span>1 POS Terminal</span></li>
+        <li><span class="check">✓</span><span>Unlimited transactions</span></li>
+        <li><span class="check">✓</span><span>Inventory tracking</span></li>
+        <li><span class="check">✓</span><span>Daily sales reports</span></li>
+        <li><span class="check">✓</span><span>Digital receipts</span></li>
+      </ul>
+      <div class="coming-pill">🚀 Launching Soon — Join Waitlist</div>
+    </div>
+    <div class="plan featured fade-up d2">
+      <div class="plan-badge">Most Popular</div>
+      <div class="plan-name">Business</div>
+      <div class="plan-price">Coming Soon</div>
+      <div class="plan-period">For growing multi-branch businesses</div>
+      <ul class="plan-feats">
+        <li><span class="check">✓</span><span>Up to 5 terminals</span></li>
+        <li><span class="check">✓</span><span>Multi-branch dashboard</span></li>
+        <li><span class="check">✓</span><span>Advanced analytics</span></li>
+        <li><span class="check">✓</span><span>Staff role management</span></li>
+        <li><span class="check">✓</span><span>Priority support</span></li>
+        <li><span class="check">✓</span><span>Offline sync</span></li>
+      </ul>
+      <div class="coming-pill">🚀 Launching Soon — Join Waitlist</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-grid">
+    <div class="fade-up">
+      <div class="sec-tag">Contact</div>
+      <h2 class="sec-title">Let's Talk About<br>Your Business</h2>
+      <p class="sec-sub">Ready to modernize your retail operations? We'd love to show you what Philo POS can do.</p>
+      <div class="contact-detail"><div class="contact-icon">📧</div><span>hello@philotech.mm</span></div>
+      <div class="contact-detail"><div class="contact-icon">📍</div><span>Yangon, Myanmar</span></div>
+      <div class="contact-detail"><div class="contact-icon">💬</div><span>Available on Viber &amp; WhatsApp</span></div>
+    </div>
+    <div class="fade-up d2">
+      <div class="cform">
+        <label>Your Name</label>
+        <input type="text" placeholder="e.g. Ko Myo">
+        <label>Business Name</label>
+        <input type="text" placeholder="e.g. Myo's Grocery Store">
+        <label>Email or Phone</label>
+        <input type="text" placeholder="email or phone number">
+        <label>Message</label>
+        <textarea placeholder="Tell us about your business and what you need..."></textarea>
+        <button class="cform-btn">Send Message &rarr;</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="logo"><div class="logo-mark">P</div>Philo Tech</div>
+      <p>Building modern retail technology for businesses in Myanmar. Philo POS is our flagship product — fast, reliable, and built for you.</p>
+    </div>
+    <div>
+      <div class="footer-col-title">Product</div>
+      <ul class="footer-links">
+        <li><a href="#product">Philo POS</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#who">Who It's For</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Company</div>
+      <ul class="footer-links">
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">&copy; 2025 <span>Philo Tech</span>. All rights reserved.</div>
+    <div class="footer-copy">Built with ❤️ in Myanmar</div>
+  </div>
+</footer>
+
+<script>
+// Nav scroll
+const nav=document.getElementById('mainnav');
+window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>60));
+
+// Animated terminal
+const txItems=[
+  {name:'Mohinga Bowl',price:2500},
+  {name:'Green Tea',price:800},
+  {name:'Sticky Rice x2',price:2000},
+];
+let step=0,total=0;
+function resetTerminal(){
+  document.getElementById('cartItems').innerHTML='';
+  document.getElementById('cartTotal').textContent='MMK 0';
+  document.getElementById('paySuccess').classList.remove('show');
+  step=0;total=0;
+  setTimeout(tick,1200);
+}
+function tick(){
+  if(step>=txItems.length){setTimeout(pay,1000);return;}
+  const it=txItems[step];total+=it.price;
+  const el=document.createElement('div');
+  el.className='t-item';
+  el.innerHTML=`<span class="t-item-name">${it.name}</span><span class="t-item-price">MMK ${it.price.toLocaleString()}</span>`;
+  document.getElementById('cartItems').appendChild(el);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('in')));
+  document.getElementById('cartTotal').textContent=`MMK ${total.toLocaleString()}`;
+  step++;setTimeout(tick,950);
+}
+function pay(){
+  document.getElementById('paySuccess').classList.add('show');
+  setTimeout(resetTerminal,2500);
+}
+setTimeout(tick,1500);
+
+// Counter animation
+function runCounter(el){
+  const target=parseInt(el.dataset.count);
+  const sup=el.querySelector('sup').outerHTML;
+  const dur=1800,t0=performance.now();
+  (function update(now){
+    const p=Math.min((now-t0)/dur,1),e=1-Math.pow(1-p,3);
+    el.innerHTML=Math.floor(e*target)+sup;
+    if(p<1)requestAnimationFrame(update);
+    else el.innerHTML=target+sup;
+  })(t0);
+}
+
+// Intersection observer
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(en=>{
+    if(!en.isIntersecting)return;
+    if(en.target.classList.contains('fade-up'))en.target.classList.add('in');
+    if(en.target.dataset.count)runCounter(en.target);
+    io.unobserve(en.target);
+  });
+},{threshold:.12});
+document.querySelectorAll('.fade-up,[data-count]').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
